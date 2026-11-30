@@ -6,10 +6,11 @@
 | Publisher | FunFactor |
 | Platform | Windows (Steam) |
 | Release date | Coming soon |
+| Demo | Free on Steam since 25 November 2026 (Windows, macOS) |
 | Price | TBA |
 | Genre | Incremental · collection · casual |
 | Players | Single-player |
-| Languages | English, Russian |
+| Languages | English, Russian, Japanese, Simplified Chinese, German, French, Spanish (Spain and Latin America), Brazilian Portuguese |
 | Steam | https://store.steampowered.com/app/5495840 |
 | Press contact | mortalcapsgame@gmail.com |
 
@@ -37,10 +38,12 @@ Complete your cap collection.
 
 ## In this kit
 
-- `logo/` — the logo, transparent PNG (full size and 1000 px wide)
-- `art/` — key art (1920×1080, with the logo) and a poster of all 216 caps
+- `logo/` — the logo, transparent PNG (high resolution, 2000 px and 800 px wide)
+- `art/` — key art (1920×1080 and full size, with and without the logo) and a poster of all 216 caps
 - `capsules/` — the Steam store and library images
-- `screenshots/` — 13 screenshots, 1920×1080 (five of them about the packs)
+- `screenshots/` — 13 screenshots, 1920×1080, English interface (five of them about the packs)
+- `screenshots_ja/` — 9 screenshots, 1920×1080, Japanese interface
 - `caps/` — 6 caps as round transparent PNGs, 1024 px
 - `loops/` — 9 short loops as MP4 (1280×720) and GIF
-- `trailer/` — the trailer at 720p (the 1080p master on request)
+- `trailer/` — the trailer at 720p (English; the 1080p master on request)
+- `press_release_ja.txt` — the press release in Japanese

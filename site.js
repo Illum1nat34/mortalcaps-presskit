@@ -3,18 +3,19 @@
   const d = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // language: html.ru shows the Russian spans; alt texts and the title swap from data-ru
-  const altEn = new Map();
+  // language: html.ru / html.ja show the Russian / Japanese spans (27.11.2026: Japanese added); alt texts and the title swap from data-*
+  const altEn = new Map(), cur = () => d.classList.contains("ja") ? "ja" : d.classList.contains("ru") ? "ru" : "en";
   function setLang(l) {
-    d.classList.toggle("ru", l === "ru"); d.lang = l;
+    d.classList.toggle("ru", l === "ru"); d.classList.toggle("ja", l === "ja"); d.lang = l;
     $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     $$("[data-ru-alt]").forEach(el => { if (!altEn.has(el)) altEn.set(el, el.getAttribute("aria-label") ?? el.alt);
-      const v = l === "ru" ? el.dataset.ruAlt : altEn.get(el); if (el.tagName === "IMG") el.alt = v; else el.setAttribute("aria-label", v); });
-    document.title = l === "ru" ? d.dataset.titleRu : d.dataset.titleEn;
+      const v = l === "ru" ? el.dataset.ruAlt : l === "ja" ? (el.dataset.jaAlt || altEn.get(el)) : altEn.get(el);
+      if (el.tagName === "IMG") el.alt = v; else el.setAttribute("aria-label", v); });
+    document.title = l === "ru" ? d.dataset.titleRu : l === "ja" ? d.dataset.titleJa : d.dataset.titleEn;
     try { localStorage.setItem("mc-lang", l); } catch (e) {}
   }
   $$(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
-  setLang(d.classList.contains("ru") ? "ru" : "en");
+  setLang(cur());
 
   // top bar turns solid once the hero is out of view; the hero video pauses there too
   const top = $(".top"), hero = $(".hero"), hv = $(".hero-bg");
@@ -50,7 +51,7 @@
   $$("[data-copy]").forEach(b => b.onclick = async () => {
     const lbl = $$(".cl", b);
     try { await navigator.clipboard.writeText(b.dataset.copy); lbl.forEach(s => s.dataset.t = s.textContent);
-      lbl.forEach(s => s.textContent = s.classList.contains("ru") ? "Скопировано" : "Copied");
+      lbl.forEach(s => s.textContent = s.classList.contains("ru") ? "Скопировано" : s.classList.contains("ja") ? "コピーしました" : "Copied");
       setTimeout(() => lbl.forEach(s => s.textContent = s.dataset.t), 1600); } catch (e) { location.href = "mailto:" + b.dataset.copy; }
   });
 
@@ -60,8 +61,9 @@
   function show(i) {
     at = (i + group.length) % group.length; const z = group[at];
     img.src = z.dataset.full; img.className = z.dataset.alpha ? "alpha" : "";
-    img.alt = (d.classList.contains("ru") ? z.dataset.capRu : z.dataset.capEn) || "";
-    cap.innerHTML = `<span class="en">${z.dataset.capEn || ""}</span><span class="ru">${z.dataset.capRu || z.dataset.capEn || ""}</span>`;
+    const l = cur(), ce = z.dataset.capEn || "", cr = z.dataset.capRu || ce, cj = z.dataset.capJa || ce;
+    img.alt = l === "ru" ? cr : l === "ja" ? cj : ce;
+    cap.innerHTML = `<span class="en">${ce}</span><span class="ru">${cr}</span><span class="ja">${cj}</span>`;
     num.textContent = group.length > 1 ? `${at + 1} / ${group.length}` : "";
     dl.href = z.dataset.file; dl.querySelector("small").textContent = z.dataset.meta || "";
     $$(".lb-prev, .lb-next", lb).forEach(b => b.hidden = group.length < 2);

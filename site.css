@@ -16,7 +16,13 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.55 var(--body); overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image: radial-gradient(rgba(255, 208, 46, .06) 1.3px, transparent 1.7px); background-size: 15px 15px; }
-html.ru .en, html:not(.ru) .ru { display: none !important; }
+html.ru .en, html.ja .en, html:not(.ru) .ru, html:not(.ja) .ja, html.ja .nja { display: none !important; }
+/* Japanese (27.11.2026): the game's own faces, cut to the characters on the page (vendor/fonts/ja.css, built by make_site.py) */
+html.ja { --display: "Dela Gothic One", "MC Dela JA", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --body: "Rubik", "MC Rounded JA", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+html.ja body { line-break: strict; }
+html.ja .sh, html.ja h1, html.ja h3 { letter-spacing: 0; }
+html.ja h1 { word-break: keep-all; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
